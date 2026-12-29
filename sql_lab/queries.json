@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Cairo students, alphabetical",
+    "teaches": "SELECT with WHERE and ORDER BY",
+    "sql": "SELECT name, enrolled_year FROM students WHERE city = 'Cairo' ORDER BY name;",
+    "expected": [
+      [
+        "Aya",
+        2024
+      ],
+      [
+        "Carim",
+        2025
+      ],
+      [
+        "Ehab",
+        2023
+      ]
+    ]
+  },
+  {
+    "name": "Students per city",
+    "teaches": "COUNT with GROUP BY and ORDER BY on the aggregate",
+    "sql": "SELECT city, COUNT(*) AS students FROM students GROUP BY city ORDER BY students DESC, city;",
+    "expected": [
+      [
+        "Cairo",
+        3
+      ],
+      [
+        "Alex",
+        2
+      ],
+      [
+        "Giza",
+        1
+      ]
+    ]
+  },
+  {
+    "name": "Strong results with the student name",
+    "teaches": "INNER JOIN across the two tables",
+    "sql": "SELECT s.name, e.course, e.grade FROM students s JOIN enrollments e ON e.student_id = s.id WHERE e.grade >= 90 ORDER BY e.grade DESC;",
+    "expected": [
+      [
+        "Carim",
+        "SQL",
+        96
+      ],
+      [
+        "Farah",
+        "Networking",
+        94
+      ],
+      [
+        "Aya",
+        "SQL",
+        92
+      ],
+      [
+        "Carim",
+        "Python",
+        91
+      ]
+    ]
+  },
+  {
+    "name": "Courses averaging 85 or more",
+    "teaches": "AVG with GROUP BY and HAVING",
+    "sql": "SELECT course, ROUND(AVG(grade), 1) AS average FROM enrollments GROUP BY course HAVING AVG(grade) >= 85 ORDER BY average DESC;",
+    "expected": [
+      [
+        "Python",
+        88.0
+      ],
+      [
+        "Networking",
+        86.5
+      ]
+    ],
+    "note": "SQL averages 82.5 over its four enrollments, so HAVING AVG(grade) >= 85 leaves it out. That is the point of the query: the filter is on the group, not on a row."
+  },
+  {
+    "name": "Students with no enrollment at all",
+    "teaches": "LEFT JOIN and IS NULL",
+    "sql": "SELECT s.name FROM students s LEFT JOIN enrollments e ON e.student_id = s.id WHERE e.id IS NULL ORDER BY s.name;",
+    "expected": []
+  },
+  {
+    "name": "Grade bands",
+    "teaches": "CASE expression inside an aggregate",
+    "sql": "SELECT CASE WHEN grade >= 90 THEN 'A' WHEN grade >= 80 THEN 'B' WHEN grade >= 70 THEN 'C' ELSE 'D' END AS band, COUNT(*) AS n FROM enrollments GROUP BY band ORDER BY band;",
+    "expected": [
+      [
+        "A",
+        4
+      ],
+      [
+        "B",
+        2
+      ],
+      [
+        "C",
+        2
+      ],
+      [
+        "D",
+        1
+      ]
+    ]
+  }
+]
