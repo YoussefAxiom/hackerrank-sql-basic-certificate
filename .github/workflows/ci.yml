@@ -23,3 +23,6 @@ jobs:
         run: |
           python3 run_queries.py
           python3 -m unittest -v
+      - name: Practice package queries
+        working-directory: practice
+        run: python3 run_queries.py

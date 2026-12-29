@@ -1,0 +1,3 @@
+العنوان: SQL practice set: 10 relational queries over a seeded SQLite schema
+الوصف: Ten queries covering joins, grouping, subqueries and date aggregation, with a runnable harness that builds the database and prints results.
+المهارات: SQL, SQLite, Data Modeling, Query Optimization
