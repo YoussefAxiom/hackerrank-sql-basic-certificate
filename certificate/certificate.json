@@ -1,0 +1,13 @@
+{
+  "certificate_id": "03f67c698eb8",
+  "url": "https://www.hackerrank.com/certificates/03f67c698eb8",
+  "issuer": "HackerRank",
+  "title": "SQL (Basic) Certificate",
+  "skill": "sql_basic",
+  "holder": "Youssef Ahmed",
+  "status": "earned",
+  "score": 100,
+  "completed_at": "2026-12-29",
+  "source": "the certificate page itself, read on 29 December 2026: status earned, score 100, completed_at 2026-12-29T18:31:17.646Z in the page's own JSON. Only the date is recorded above, because the page's timestamp was a few minutes ahead of this machine's clock and a time of day that cannot be checked is not worth recording.",
+  "completed_at_raw": "2026-12-29T18:31:17.646Z"
+}
